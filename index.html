@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blue Planet: AI for Ocean Conservation</title>
+  <meta name="description" content="An AI-powered ocean conservation platform featuring real-time marine analytics, satellite thermal telemetry, and Gaia AI intelligent assistant." />
+  
+  <!-- CDN Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;800&family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme font-scale-md">
+
+  <!-- Skip to Main Content Link -->
+  <a href="#main-content" class="skip-link" id="skip-link">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen" role="status" aria-label="Loading application">
+    <div class="loader-sonar">
+      <div class="sonar-ring"></div>
+      <div class="sonar-ring"></div>
+      <div class="sonar-ring"></div>
+      <div class="sonar-core"></div>
+    </div>
+    <div class="loader-title gradient-text">BLUE PLANET AI</div>
+    <div class="loader-text" id="loader-status">Initializing Satellite Hydro-Telemetry...</div>
+    <div class="loader-bar-wrapper">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo" aria-label="Blue Planet AI Home">
+        <div class="logo-icon-wrapper">
+          <i class="fa-solid => fa-water"></i>
+        </div>
+        <span>BLUE PLANET <span class="gradient-text">AI</span></span>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="#about" class="nav-link">Overview</a></li>
+          <li><a href="#features" class="nav-link">Features</a></li>
+          <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+          <li><a href="#live-data" class="nav-link">Live Data</a></li>
+          <li><a href="#gaia-ai" class="nav-link">Gaia AI</a></li>
+          <li><a href="#analytics" class="nav-link">Analytics</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <!-- Navigation Actions & Accessibility Controls -->
+      <div class="nav-actions">
+        <!-- Font Size Scale Button -->
+        <button class="control-btn" id="btn-font-scale" title="Adjust Text Size" aria-label="Toggle font size">
+          <i class="fa-solid fa-font"></i>
+        </button>
+
+        <!-- High Contrast Mode Toggle -->
+        <button class="control-btn" id="btn-contrast" title="Toggle High Contrast" aria-label="Toggle high contrast mode">
+          <i class="fa-solid fa-circle-half-stroke"></i>
+        </button>
+
+        <!-- Light / Dark Theme Toggle -->
+        <button class="control-btn" id="btn-theme" title="Toggle Light/Dark Theme" aria-label="Toggle color theme">
+          <i class="fa-solid fa-sun" id="theme-icon"></i>
+        </button>
+
+        <!-- Direct Gaia AI CTA -->
+        <a href="#gaia-ai" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-robot"></i>
+          <span>Gaia AI</span>
+        </a>
+
+        <!-- Mobile Hamburger Toggle -->
+        <button class="control-btn mobile-toggle" id="btn-mobile-toggle" aria-label="Toggle menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Anchor -->
+  <main id="main-content">
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <canvas id="hero-canvas"></canvas>
+      <div class="container hero-content">
+        <div class="section-badge">
+          <i class="fa-solid fa-satellite-dish"></i> AUTONOMOUS MARINE INTELLIGENCE v3.4
+        </div>
+        <h1 class="hero-title">
+          Safeguarding Ocean Ecosystems Through <span class="gradient-text">Autonomous AI</span>
+        </h1>
+        <p class="hero-subtitle">
+          Fusing satellite thermal spectroscopy, deep hydroacoustic soundscapes, and predictive machine learning to arrest coral thermal degradation, intercept plastic gyres, and halt dark vessel illegal fishing in real time.
+        </p>
+        <div class="hero-actions">
+          <a href="#dashboard" class="btn btn-primary">
+            <i class="fa-solid fa-chart-line"></i> Launch Live Dashboard
+          </a>
+          <a href="#gaia-ai" class="btn btn-secondary">
+            <i class="fa-solid fa-comments"></i> Consult Gaia AI
+          </a>
+        </div>
+        <div class="hero-ticker">
+          <div class="ticker-item">
+            <span>SATELLITES:</span>
+            <span class="ticker-val">42 ACTIVE</span>
+          </div>
+          <div class="ticker-item">
+            <span>AREA MONITORED:</span>
+            <span class="ticker-val">14.8M KM²</span>
+          </div>
+          <div class="ticker-item">
+            <span>AI ACCURACY:</span>
+            <span class="ticker-val">99.4%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Mission & Science</div>
+          <h2 class="section-title">Bridging Deep Tech & Deep Seas</h2>
+          <p class="section-description">
+            The world's oceans face unprecedented thermal stress, microplastic saturation, and illegal exploitation. Blue Planet AI provides planetary-scale intelligence for coastal communities and marine conservation enforcement.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div>
+            <h3 style="font-size: 1.8rem; margin-bottom: 16px;">The Planetary Challenge vs. AI Defense</h3>
+            <p style="color: var(--text-muted); margin-bottom: 24px;">
+              Conventional ocean monitoring relies on sparse buoys and delayed surface surveys. Our autonomous neural architecture continuously synthesizes multi-orbital imagery, AIS vessel tracking, and underwater bio-acoustic hydrophone feeds.
+            </p>
+            <div class="about-highlights">
+              <div class="about-pillar">
+                <div class="about-pillar-icon"><i class="fa-solid fa-temperature-arrow-up"></i></div>
+                <h4>Thermal Early Warning</h4>
+                <p>30-day predictive alerts for coral heat stress before bleaching occurs.</p>
+              </div>
+              <div class="about-pillar">
+                <div class="about-pillar-icon"><i class="fa-solid fa-ship"></i></div>
+                <h4>Dark Vessel Detection</h4>
+                <p>Radar identification of illegal trawlers operating transponders dark.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="comparison-toggle-box">
+            <div class="toggle-pills">
+              <button class="toggle-pill active" id="btn-tab-crisis">The Ocean Crisis</button>
+              <button class="toggle-pill" id="btn-tab-ai">The AI Solution</button>
+            </div>
+            <div id="comparison-content">
+              <h4 style="color: var(--accent-coral); margin-bottom: 10px; font-size: 1.2rem;">
+                <i class="fa-solid fa-triangle-exclamation"></i> Crisis Baseline
+              </h4>
+              <ul style="color: var(--text-muted); padding-left: 20px; display: flex; flex-direction: column; gap: 10px;">
+                <li>Over 50% of living coral reefs lost in the past 30 years due to thermal stress.</li>
+                <li>8 million metric tons of plastic entering ocean basins annually.</li>
+                <li>1 in 5 fish caught globally originates from Illegal, Unreported, and Unregulated (IUU) fishing.</li>
+                <li>Delayed acoustic response times leading to fatal vessel collisions with migrating whales.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY FEATURES SECTION -->
+    <section class="section" id="features" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Autonomous Capability</div>
+          <h2 class="section-title">End-to-End Marine Intelligence</h2>
+          <p class="section-description">
+            Six specialized AI subsystems working in unison to monitor, predict, and protect marine sanctuaries.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-volume-high"></i></div>
+            <h3 class="feature-title">Bio-Acoustic Sonar Network</h3>
+            <p class="feature-desc">Deep-sea neural classifiers process underwater soundscapes, identifying whale vocalisations, illegal blast fishing, and submarine engine signatures.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-sun-plant-wilt"></i></div>
+            <h3 class="feature-title">Orbital SST Thermal Spectroscopy</h3>
+            <p class="feature-desc">High-resolution infrared satellite analysis detecting Sea Surface Temperature (SST) thermal plumes and marine heatwaves down to 10m spatial resolution.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-trash-can"></i></div>
+            <h3 class="feature-title">Microplastic Gyre AI Mapping</h3>
+            <p class="feature-desc">Multi-spectral satellite telemetry tracking floating synthetic debris plumes and predicting plastic drift vectors using hydrodynamic currents.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-radar"></i></div>
+            <h3 class="feature-title">AIS Dark Vessel Interception</h3>
+            <p class="feature-desc">Cross-references Synthetic Aperture Radar (SAR) with AIS transponder data to flag non-broadcasting illegal fishing fleets in protected marine reserves.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-dna"></i></div>
+            <h3 class="feature-title">Marine Genome Taxonomy Classifier</h3>
+            <p class="feature-desc">AI vision models trained on eDNA and deep-submersible camera feeds to classify micro-plankton and rare deep-water species.</p>
+          </div>
+
+          <div class="glass-card">
+            <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3 class="feature-title">Predictive Reef Restoration</h3>
+            <p class="feature-desc">Generative hydrodynamic models advising automated coral larval dispersal and marine cloud brightening array deployments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE DASHBOARD SECTION -->
+    <section class="section" id="dashboard">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Live Command Center</div>
+          <h2 class="section-title">Ocean Ecosystem Hydro-Radar</h2>
+          <p class="section-description">
+            Interactive real-time monitoring of global marine reserves, thermal stress levels, and sonar hydrophone arrays.
+          </p>
+        </div>
+
+        <div class="dashboard-controls">
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <label for="dashboard-region" style="font-weight: 600; font-size: 0.9rem; color: var(--text-muted);">Region:</label>
+            <select id="dashboard-region" class="dashboard-select">
+              <option value="coral-triangle">Coral Triangle (Indo-Pacific)</option>
+              <option value="pacific-gyre">North Pacific Garbage Patch</option>
+              <option value="sargasso-sea">Sargasso Sea (Atlantic)</option>
+              <option value="fram-strait">Fram Strait (Arctic)</option>
+              <option value="chagos-sanctuary">Chagos Marine Sanctuary (Indian Ocean)</option>
+            </select>
+          </div>
+
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-outline btn-sm" id="btn-radar-ping">
+              <i class="fa-solid fa-wave-square"></i> Send Acoustic Ping
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-layout">
+          <div class="radar-container">
+            <div class="radar-header">
+              <h4 style="font-size: 1.1rem;"><i class="fa-solid fa-crosshairs" style="color: var(--accent-cyan);"></i> Hydroacoustic Hydrophone Radar</h4>
+              <span style="font-size: 0.8rem; color: var(--accent-teal);" id="radar-status">● LIVE RADAR SWEEP ACTIVE</span>
+            </div>
+            <canvas id="radar-canvas"></canvas>
+          </div>
+
+          <div class="dashboard-metrics-column">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>SEA SURFACE TEMP</span>
+                <span class="metric-badge badge-alert">+2.4°C Anomaly</span>
+              </div>
+              <div class="metric-value" id="metric-sst">29.8 °C</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>MICROPLASTIC DENSITY</span>
+                <span class="metric-badge badge-alert">High Density</span>
+              </div>
+              <div class="metric-value" id="metric-plastics">1,420 ppm</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>BLEACHING RISK STRESS</span>
+                <span class="metric-badge badge-alert">Level 3 Alert</span>
+              </div>
+              <div class="metric-value" id="metric-stress">78 %</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>ECOSYSTEM HEALTH SCORE</span>
+                <span class="metric-badge badge-normal">Stable</span>
+              </div>
+              <div class="metric-value" id="metric-health">64 / 100</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE DATA STREAM SECTION -->
+    <section class="section" id="live-data" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Telemetry Feed</div>
+          <h2 class="section-title">Global Ocean Station Network</h2>
+          <p class="section-description">
+            Live measurements retrieved from autonomous buoy arrays and hydro-acoustic research stations.
+          </p>
+        </div>
+
+        <div class="data-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="live-search-input" class="search-input" placeholder="Search station or region..." />
+          </div>
+
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-data">
+              <i class="fa-solid fa-rotate-right"></i> Refresh Telemetry
+            </button>
+            <span style="font-size: 0.8rem; color: var(--text-subtle);" id="data-timestamp">Updated 2 mins ago</span>
+          </div>
+        </div>
+
+        <div class="live-grid" id="live-grid">
+          <!-- Station Cards injected dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- GAIA AI CHATBOT SECTION (Centerpiece UX) -->
+    <section class="section" id="gaia-ai">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Proprietary AI Assistant</div>
+          <h2 class="section-title">Consult <span class="gradient-text">Gaia AI</span></h2>
+          <p class="section-description">
+            An intelligent marine conversation interface trained on oceanography models, thermal satellite telemetry, and bio-acoustic conservation datasets.
+          </p>
+        </div>
+
+        <div class="gaia-chat-wrapper">
+          <!-- Sidebar Prompt Suggestions -->
+          <div class="gaia-sidebar">
+            <div class="gaia-sidebar-title">
+              <i class="fa-solid fa-compass" style="color: var(--accent-cyan);"></i> Quick Prompts
+            </div>
+            <div class="prompt-chips-group">
+              <button class="chip-btn" data-prompt="Predict coral bleaching thermal risk for the Great Barrier Reef over the next 30 days.">
+                <i class="fa-solid fa-temperature-full"></i> Coral Bleaching Warning
+              </button>
+              <button class="chip-btn" data-prompt="How does Gaia AI map and intercept microplastics in the North Pacific Gyre?">
+                <i class="fa-solid fa-water"></i> Pacific Plastic Gyres
+              </button>
+              <button class="chip-btn" data-prompt="Explain how bio-acoustic hydrophone AI detects illegal dark fishing vessels.">
+                <i class="fa-solid fa-volume-high"></i> Dark Vessel Sonar AI
+              </button>
+              <button class="chip-btn" data-prompt="What are the current global sea surface temperature anomalies across ocean basins?">
+                <i class="fa-solid fa-earth-americas"></i> Ocean SST Heatwaves
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Chat Area -->
+          <div class="gaia-main">
+            <div class="gaia-header">
+              <div class="gaia-identity">
+                <div class="gaia-avatar">G</div>
+                <div>
+                  <h4 style="font-size: 1.05rem; margin: 0;">Gaia AI Engine</h4>
+                  <span class="gaia-status-text">● Hydro-Acoustic Marine Model Online</span>
+                </div>
+              </div>
+              <button class="control-btn" id="btn-reset-chat" title="Clear Chat History">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <!-- Messages Stream -->
+            <div class="chat-messages-container" id="chat-messages">
+              <div class="message-row assistant">
+                <div class="message-bubble">
+                  <h3>👋 Welcome to Gaia AI</h3>
+                  <p>I am <strong>Gaia AI</strong>, your autonomous marine ecosystem intelligence assistant. I synthesize real-time orbital oceanography, hydro-acoustic acoustic arrays, and coral thermal metrics to assist ocean conservation strategies.</p>
+                  <p style="margin-top: 10px; color: var(--text-muted);">Select a quick prompt or type your inquiry below to begin.</p>
+                  <span class="message-time">Just now</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="chat-input-bar">
+              <textarea id="chat-input" class="chat-textarea" placeholder="Ask Gaia AI about ocean conservation, coral bleaching, plastic gyres..." rows="1"></textarea>
+              <button class="btn btn-primary" id="btn-send-chat">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA VISUALIZATION SECTION (Chart.js) -->
+    <section class="section" id="analytics" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Data Visualization</div>
+          <h2 class="section-title">Planetary Ocean Analytics</h2>
+          <p class="section-description">
+            Interactive metrics depicting global sea surface temperature anomalies, plastic accumulation, and coral stress profiles.
+          </p>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 class="chart-title"><i class="fa-solid fa-chart-line" style="color: var(--accent-cyan);"></i> Global SST Anomaly (°C)</h4>
+              <span style="font-size: 0.8rem; color: var(--text-subtle);">1990 - 2026 Forecast</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-sst"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 class="chart-title"><i class="fa-solid fa-chart-bar" style="color: var(--accent-blue);"></i> Plastic Waste Volume (M Metric Tons)</h4>
+              <span style="font-size: 0.8rem; color: var(--text-subtle);">By Ocean Basin</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-plastics"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 class="chart-title"><i class="fa-solid fa-chart-pie" style="color: var(--accent-coral);"></i> Coral Reef Thermal Risk Breakdown</h4>
+              <span style="font-size: 0.8rem; color: var(--text-subtle);">Global Reef Survey</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-reef"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h4 class="chart-title"><i class="fa-solid fa-bullseye" style="color: var(--accent-teal);"></i> AI Threat Detection Precision</h4>
+              <span style="font-size: 0.8rem; color: var(--text-subtle);">Performance Radar</span>
+            </div>
+            <div class="chart-canvas-wrapper">
+              <canvas id="chart-efficiency"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSERVATION PIPELINE SECTION -->
+    <section class="section" id="pipeline">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Operational Pipeline</div>
+          <h2 class="section-title">From Satellite Orbit to Ocean Floor</h2>
+          <p class="section-description">
+            How Gaia AI processes terabytes of marine telemetry into rapid conservation enforcement.
+          </p>
+        </div>
+
+        <div class="pipeline-steps">
+          <div class="pipeline-step">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Multi-Spectral Ingestion</h3>
+            <p class="step-desc">Ingesting orbital thermal imaging, SAR radar feeds, and hydroacoustic hydrophone recordings in 0.1s latency.</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Neural Pattern Recognition</h3>
+            <p class="step-desc">AI models isolate dark fishing vessels, coral thermal bleaching anomalies, and plastic plume drift vectors.</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Autonomous Drone Routing</h3>
+            <p class="step-desc">Dispatching marine skimmers and bio-acoustic deterrent signals to safeguard vulnerable sanctuaries.</p>
+          </div>
+
+          <div class="pipeline-step">
+            <div class="step-num">04</div>
+            <h3 class="step-title">Policy & Patrol Enforcement</h3>
+            <p class="step-desc">Generating encrypted alert packets sent directly to regional coast guards and marine research institutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY SHOWCASE SECTION -->
+    <section class="section" id="gallery" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Visual Showcase</div>
+          <h2 class="section-title">AI Conservation Technology in Action</h2>
+          <p class="section-description">
+            Explore our ocean deployment hardware, satellite thermal monitoring, and marine biodiversity research.
+          </p>
+        </div>
+
+        <div class="gallery-filter-bar">
+          <button class="filter-btn active" data-filter="all">All Tech</button>
+          <button class="filter-btn" data-filter="hardware">Hardware & Drones</button>
+          <button class="filter-btn" data-filter="satellite">Orbital Remote Sensing</button>
+          <button class="filter-btn" data-filter="reefs">Coral Reefs</button>
+        </div>
+
+        <div class="gallery-grid" id="gallery-grid">
+          <div class="gallery-item" data-category="hardware" data-title="Deep Hydroacoustic Hydrophone Array" data-desc="Autonomous underwater soundscape sensor recording marine mammals and illegal blast fishing acoustics down to 2,000m depth." data-img="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="Deep Hydroacoustic Hydrophone Array" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Hardware</span>
+              <h4 class="gallery-title">Deep Hydroacoustic Array</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="reefs" data-title="Great Barrier Reef Thermal Telemetry" data-desc="Satellite thermal infrared overlay mapping sea surface temperature stress across coral reef formations." data-img="https://images.unsplash.com/photo-1546500840-ae38253aba9b?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1546500840-ae38253aba9b?auto=format&fit=crop&w=800&q=80" alt="Great Barrier Reef Thermal Telemetry" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Reefs</span>
+              <h4 class="gallery-title">Reef Thermal Telemetry</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="satellite" data-title="North Pacific Gyre Microplastic Plume" data-desc="Multi-spectral satellite rendering isolating synthetic plastic reflectivity in ocean currents." data-img="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="North Pacific Gyre Microplastic Plume" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Satellite</span>
+              <h4 class="gallery-title">Pacific Plastic Plume</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="hardware" data-title="Autonomous Coral Larval Skimmer" data-desc="Solar-powered autonomous drone dispersing heat-resilient coral larvae across damaged reef structures." data-img="https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1582967788606-a171c1080cb0?auto=format&fit=crop&w=800&q=80" alt="Autonomous Coral Larval Skimmer" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Hardware</span>
+              <h4 class="gallery-title">Autonomous Coral Skimmer</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="reefs" data-title="Bioluminescent Plankton Survey" data-desc="Deep water spectral analysis evaluating ocean health and phytoplankton biomass density." data-img="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Bioluminescent Plankton Survey" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Reefs</span>
+              <h4 class="gallery-title">Plankton Density Survey</h4>
+            </div>
+          </div>
+
+          <div class="gallery-item" data-category="satellite" data-title="Global Dark Vessel AIS Radar Map" data-desc="Synthetic Aperture Radar (SAR) highlighting non-broadcasting illegal fishing vessels in international waters." data-img="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Global Dark Vessel AIS Radar Map" class="gallery-img" loading="lazy" />
+            <div class="gallery-overlay">
+              <span class="gallery-tag">Satellite</span>
+              <h4 class="gallery-title">Dark Vessel SAR Radar</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEY IMPACT STATISTICS SECTION -->
+    <section class="section" id="statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" data-target="14800000">0</div>
+            <div class="stat-label">Sq Km Ocean Monitored</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-num" data-target="99.4" data-decimals="1" data-suffix="%">0</div>
+            <div class="stat-label">AI Anomaly Precision</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-num" data-target="42500" data-suffix=" Tons">0</div>
+            <div class="stat-label">Plastics Intercepted</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-num" data-target="310">0</div>
+            <div class="stat-label">Protected Marine Sanctuaries</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section" id="faq" style="background: rgba(0,0,0,0.2);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Information Center</div>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+          <p class="section-description">
+            Everything you need to know about Blue Planet AI, ocean conservation datasets, and marine research integration.
+          </p>
+        </div>
+
+        <div style="max-width: 600px; margin: 0 auto 36px auto;">
+          <input type="text" id="faq-search" class="search-input" placeholder="Search FAQ topics..." style="width: 100%;" />
+        </div>
+
+        <div class="faq-accordion" id="faq-accordion">
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How does Gaia AI detect dark fishing vessels in protected marine reserves?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Gaia AI cross-references Automated Identification System (AIS) transponder signals with orbital Synthetic Aperture Radar (SAR) and optical imagery. When SAR detects a vessel hull where no AIS transponder signal is broadcasting, the neural network flags the dark vessel and alerts regional enforcement in under 12 seconds.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How accurate is the 30-day Coral Bleaching Predictive Model?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Our deep learning thermal model achieves 99.4% precision by synthesizing satellite sea surface temperature (SST) telemetry, solar radiance, wind speed patterns, and historical coral stress indices. This gives marine biologists a 30-day window to deploy intervention shading arrays.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Is Blue Planet AI data accessible to independent research institutes?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! We provide open API access to verified marine conservation NGOs, oceanographic universities, and environmental protection agencies globally to accelerate open science and climate action.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>How does underwater bio-acoustic sonar monitoring operate?</span>
+              <i class="fa-solid fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <p>Autonomous deep-sea hydrophones record ambient underwater soundscapes. Our bio-acoustic neural network classifies marine mammal vocalizations (e.g., blue whale calls at 45Hz) while instantly filtering out background shipping noise and pinpointing illegal dynamite fishing explosions.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">Get Involved</div>
+          <h2 class="section-title">Partner with Blue Planet AI</h2>
+          <p class="section-description">
+            Whether you are a marine research institute, NGO, coast guard agency, or tech contributor, let's defend our oceans together.
+          </p>
+        </div>
+
+        <div class="glass-card contact-card">
+          <form id="contact-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="contact-name" class="form-label">Full Name</label>
+                <input type="text" id="contact-name" class="form-input" placeholder="Dr. Sylvia Earle" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-email" class="form-label">Email Address</label>
+                <input type="email" id="contact-email" class="form-input" placeholder="sylvia@marine-institute.org" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-org" class="form-label">Organization / Institution</label>
+                <input type="text" id="contact-org" class="form-input" placeholder="Global Ocean Alliance" required />
+              </div>
+
+              <div class="form-group">
+                <label for="contact-subject" class="form-label">Inquiry Category</label>
+                <select id="contact-subject" class="form-select" required>
+                  <option value="">Select Category</option>
+                  <option value="research">Research & API Data Access</option>
+                  <option value="enforcement">Marine Enforcement & MPA Patrol</option>
+                  <option value="sponsorship">Sponsorship & Deployment</option>
+                  <option value="general">General Inquiry</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="contact-message" class="form-label">Message</label>
+                <textarea id="contact-message" class="form-textarea" placeholder="Detail your project or ocean conservation data requirements..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fa-solid fa-paper-plane"></i> Submit Collaboration Request
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Gallery Lightbox Modal -->
+  <div class="lightbox-modal" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image Details">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="btn-lightbox-close" aria-label="Close modal">&times;</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; min-height: 400px;">
+        <img id="lightbox-img" src="" alt="" style="width: 100%; height: 100%; object-fit: cover;" />
+        <div style="padding: 32px; display: flex; flex-direction: column; justify-content: center;">
+          <span id="lightbox-tag" class="gallery-tag" style="margin-bottom: 8px;">TAG</span>
+          <h3 id="lightbox-title" style="font-size: 1.6rem; margin-bottom: 12px;">Title</h3>
+          <p id="lightbox-desc" style="color: var(--text-muted); line-height: 1.6; margin-bottom: 20px;">Description text...</p>
+          <div style="background: rgba(0,242,254,0.08); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--border-color);">
+            <span style="font-size: 0.8rem; color: var(--accent-cyan); font-weight: 700;">IMPACT METRIC:</span>
+            <p style="font-size: 0.85rem; color: var(--text-main); margin-top: 4px;">100% Autonomous telemetry verification active.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Back To Top Button -->
+  <button id="back-to-top" title="Back to Top" aria-label="Back to Top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="brand-logo" style="margin-bottom: 16px; display: inline-flex;">
+            <div class="logo-icon-wrapper"><i class="fa-solid fa-water"></i></div>
+            <span>BLUE PLANET <span class="gradient-text">AI</span></span>
+          </a>
+          <p style="color: var(--text-subtle); max-width: 320px; font-size: 0.88rem; line-height: 1.6;">
+            Empowering global ocean conservation through autonomous marine intelligence, orbital remote sensing, and predictive deep learning.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Platform</h5>
+          <ul class="footer-links">
+            <li><a href="#about" class="footer-link">Overview</a></li>
+            <li><a href="#dashboard" class="footer-link">Command Center</a></li>
+            <li><a href="#gaia-ai" class="footer-link">Gaia AI Assistant</a></li>
+            <li><a href="#analytics" class="footer-link">Data Visualization</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Science & Tech</h5>
+          <ul class="footer-links">
+            <li><a href="#features" class="footer-link">Bio-Acoustics</a></li>
+            <li><a href="#features" class="footer-link">SST Spectroscopy</a></li>
+            <li><a href="#pipeline" class="footer-link">Conservation Pipeline</a></li>
+            <li><a href="#live-data" class="footer-link">Station Telemetry</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <ul class="footer-links">
+            <li><a href="#faq" class="footer-link">FAQ & Support</a></li>
+            <li><a href="#contact" class="footer-link">Partner Form</a></li>
+            <li><a href="#contact" class="footer-link">Research Grants</a></li>
+            <li><a href="#contact" class="footer-link">API Access</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Blue Planet AI. All rights reserved. Ocean Conservation Initiative.</span>
+        <span style="font-size: 0.8rem; color: var(--accent-teal);">● Satellite Telemetry Network: Operational</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript Entry Script -->
+  <script src="script.js"></script>
+</body>
+</html>

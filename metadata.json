@@ -1,0 +1,6 @@
+{
+  "name": "Blue Planet: AI for Ocean Conservation",
+  "description": "An AI-powered ocean conservation platform featuring real-time marine analytics, predictive satellite monitoring, and Gaia AI intelligent assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
